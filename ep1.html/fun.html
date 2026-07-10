@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADEELA Oral Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Prompt',sans-serif;}
+body{background:#7f93a6;}
+section{min-height:100vh;padding:40px 70px;border-bottom:8px solid #222}
+
+/* HEADER ใช้ร่วมกันทุกหน้า */
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;}
+.logo-sec{display:flex;align-items:center;gap:15px;}
+.logo{width:90px;height:90px;border-radius:50%;overflow:hidden;background:#fff;}
+.logo img{width:100%;height:100%;object-fit:cover;}
+.name{font-weight:700;font-size:26px;}
+.menu button{margin-left:20px;padding:10px 35px;border:none;border-radius:20px;background:#e9e9e9;font-weight:600}
+
+/* กล่องกลาง */
+.box{background:#e9e9e9;border-radius:35px;padding:40px;margin:20px auto;text-align:center;width:700px}
+.btn{margin-top:20px;padding:10px 40px;border:none;border-radius:20px;background:#b9c7d6;font-weight:600}
+
+/* การ์ดบริการ */
+.cards{display:flex;justify-content:space-between;margin-top:30px}
+.card{background:#e9e9e9;width:23%;border-radius:30px;padding:25px;text-align:center}
+.circle{width:120px;height:120px;border-radius:50%;background:#fff;margin:0 auto 15px auto;overflow:hidden}
+.circle img{width:100%;height:100%;object-fit:cover}
+.select{color:#7a35c7;margin-top:10px;font-weight:600}
+
+/* ฟอร์ม */
+.form input{display:block;width:80%;margin:12px auto;padding:12px;border-radius:20px;border:none;background:#c9d6e4}
+
+/* ปุ่มเล็ก */
+.small-btn{padding:8px 25px;border:none;border-radius:15px;background:#d9d9d9;margin-top:15px}
+
+</style>
+</head>
+<body>
+
+<!-- ===== 1 หน้าแรก ===== -->
+<section>
+  <div class="header">
+    <div class="logo-sec">
+      <div class="logo"><img src="ฟัน.jpg"></div>
+      <div class="name">ADEELA Oral Care</div>
+    </div>
+    <div class="menu">
+      <button>ติดต่อ</button>
+      <button>บริการ</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>บริการจองทำฟัน</h2>
+    <p>วัน จันทร์ - ศุกร์ 09:00-18:00<br>วัน เสาร์ - อาทิตย์ ปิด</p>
+    <button class="btn">จองทำฟัน</button>
+  </div>
+</section>
+
+<!-- ===== 2 บริการคลินิก ===== -->
+<section>
+  <div class="header">
+    <div class="logo-sec">
+      <div class="logo"><img src="ฟัน.jpg"></div>
+      <div class="name">ADEELA Oral Care</div>
+    </div>
+    <h2 style="background:#e9e9e9;padding:10px 40px;border-radius:25px;">บริการของคลินิก</h2>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="circle"><img src="ขูดหินปูน.jpg"></div>
+      ขูดหินปูน<br>30 นาที<br>800 บาท
+      <div class="select">เลือก</div>
+    </div>
+    <div class="card">
+      <div class="circle"><img src="ฟอกสีฟัน.jpg"></div>
+      ฟอกสีฟัน<br>45 นาที<br>1,500 บาท
+      <div class="select">เลือก</div>
+    </div>
+    <div class="card">
+      <div class="circle"><img src="ถอนฟัน.jpg"></div>
+      ถอนฟัน<br>30 นาที<br>1,000 บาท
+      <div class="select">เลือก</div>
+    </div>
+    <div class="card">
+      <div class="circle"><img src="อุดฟัน.jpg"></div>
+      อุดฟัน<br>45 นาที<br>1,200 บาท
+      <div class="select">เลือก</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 เลือกวันเวลา ===== -->
+<section>
+  <div class="header">
+    <div class="logo-sec">
+      <div class="logo"><img src="ฟัน.jpg"></div>
+      <div class="name">ADEELA Oral Care</div>
+    </div>
+    <h2 style="background:#e9e9e9;padding:10px 40px;border-radius:25px;">เลือกวัน/เวลา</h2>
+  </div>
+
+  <div class="box">
+    <p>วันที่</p>
+
+    <!-- ใส่วันที่ได้ -->
+    <input type="date" class="date-input">
+
+    <p style="margin-top:15px">เวลา</p>
+    <button class="small-btn">09:00-11:00</button>
+    <button class="small-btn">13:00-16:00</button>
+  </div>
+</section>
+
+
+<!-- ===== 4 กรอกข้อมูล ===== -->
+<section>
+  <div class="header">
+    <div class="logo-sec">
+      <div class="logo"><img src="ฟัน.jpg"></div>
+      <div class="name">ADEELA Oral Care</div>
+    </div>
+    <h2 style="background:#e9e9e9;padding:10px 40px;border-radius:25px;">กรอกข้อมูล</h2>
+  </div>
+
+  <div class="box form">
+    <input placeholder="เลขประจำตัวประชาชน">
+    <input placeholder="ชื่อ - สกุล">
+    <input placeholder="เบอร์โทร">
+    <button class="btn">ยืนยันการจอง</button>
+  </div>
+</section>
+
+<!-- ===== 5 หน้ายืนยัน ===== -->
+<section>
+  <div class="header">
+    <div class="logo-sec">
+      <div class="logo"><img src="ฟัน.jpg"></div>
+      <div class="name">ADEELA Oral Care</div>
+    </div>
+    <h2 style="background:#e9e9e9;padding:10px 40px;border-radius:25px;">หน้ายืนยันการจอง</h2>
+  </div>
+
+  <div class="box">
+    บริการ : -----<br>
+    วันที่ : -----<br>
+    เวลา : -----<br>
+    ราคา : -----<br>
+    <button class="btn">แก้ไข</button>
+    <button class="btn">ยืนยันการจอง</button>
+  </div>
+</section>
+
+<!-- ===== 6 สำเร็จ ===== -->
+<section>
+  <div class="header">
+    <div class="logo-sec">
+      <div class="logo"><img src="ฟัน.jpg"></div>
+      <div class="name">ADEELA Oral Care</div>
+    </div>
+    <h2 style="background:#e9e9e9;padding:10px 40px;border-radius:25px;">สำเร็จการจอง</h2>
+  </div>
+
+  <div class="box">
+    <h3>การจองสำเร็จ</h3>
+    หมายเลขคิว : 020<br>
+    กรุณามาก่อนเวลา 15 นาที
+    <br><button class="btn">กลับหน้าแรก</button>
+  </div>
+</section>
+
+</body>
+</html>
+<!-- ===== 7 เต็มแล้ว ===== -->
+<section>
+  <div class="header">
+    <div class="logo-sec">
+      <div class="logo"><img src="ฟัน.jpg"></div>
+      <div class="name">ADEELA Oral Care</div>
+    </div>
+    <h2 style="background:#e9e9e9;padding:10px 40px;border-radius:25px;">เต็มแล้ว</h2>
+  </div>
+
+  <div class="box">
+    <h3 style="margin-bottom:20px;">ขออภัยเต็มแล้วจอง<br>ได้อีกครั้งวันพรุ่งนี้</h3>
+    <button class="btn">กลับหน้าแรก</button>
+  </div>
+</section>

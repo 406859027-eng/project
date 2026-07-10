@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อสอบถาม - ADEELA Oral Care</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= รีเซ็ตค่าเริ่มต้นและตั้งฟอนต์หลัก ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* ทำให้การกำหนดความกว้างไม่เกินขอบเขตกล่อง */
+            font-family: 'Prompt', sans-serif; /* ใช้ฟอนต์ Prompt เป็นหลัก */
+        }
+
+        body {
+            background: #EAECEF; /* สีพื้นหลังสไตล์หม่นๆ ดูสะอาดตา */
+            min-height: 100vh; /* ให้หน้าเว็บมีความสูงอย่างน้อยเท่ากับหน้าจอเสมอ */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* จัดให้เนื้อหาอยู่กึ่งกลางแนวนอน */
+            padding-top: 130px; /* เว้นที่ว่างด้านบนไว้ให้ Header (ป้องกันเนื้อหาโดนทับ) */
+            padding-bottom: 50px;
+        }
+
+        /* ================= HEADER (แถบด้านบนสุด) ================= */
+        .header {
+            position: fixed; /* ตรึง Header ไว้ด้านบนเสมอ ไม่ว่าจะเลื่อนหน้าจอลง */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000; /* ทำให้ Header ลอยอยู่ชั้นบนสุด */
+            background: rgba(234, 236, 239, 0.95); /* พื้นหลังโปร่งแสงเล็กน้อย */
+            backdrop-filter: blur(10px); /* เอฟเฟกต์เบลอพื้นหลังด้านล่าง (สไตล์กระจก) */
+            display: flex;
+            justify-content: space-between; /* จัดโลโก้ซ้าย-ขวา ให้อยู่ห่างกันสุดขอบ */
+            align-items: center; /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+            padding: 20px 7%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* เพิ่มเงาเบาๆ ด้านล่าง Header */
+        }
+
+        /* โลโก้และชื่อแบรนด์ */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none; /* เอาขีดเส้นใต้ออก (เพราะครอบด้วยแท็ก <a>) */
+        }
+
+        .brand img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%; /* ทำให้รูปภาพเป็นวงกลม */
+            object-fit: cover; /* จัดภาพให้พอดี ไม่บิดเบี้ยว */
+            border: 2px solid white; /* กรอบสีขาวรอบรูป */
+            background: white; /* กันรูปที่มีพื้นใส ให้แสดงพื้นหลังขาว */
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a2b4c;
+            line-height: 1.2;
+        }
+
+        /* ส่วนฝั่งขวาของ Header (ป้ายชื่อหน้า + ปุ่มย้อนกลับ) */
+        .right-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* ป้ายบอกว่านี่คือหน้าอะไร */
+        .page-title {
+            background: #FFFFFF;
+            padding: 10px 25px;
+            border-radius: 30px; /* ขอบมน */
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02); /* เงาอ่อนๆ */
+        }
+
+        /* ปุ่มย้อนกลับแบบวงกลม */
+        .back-btn {
+            width: 45px;
+            height: 45px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: 0.3s; /* ทำให้เวลาเอาเมาส์ชี้แล้วค่อยๆ เปลี่ยนสีแบบนุ่มนวล */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            color: #333;
+            font-size: 18px; /* ขนาดไอคอน FontAwesome */
+        }
+
+        .back-btn:hover {
+            background: #1a2b4c; /* เปลี่ยนพื้นหลังเป็นสีกรมท่าตอนเอาเมาส์ชี้ */
+            color: white; /* เปลี่ยนไอคอนเป็นสีขาว */
+            transform: scale(1.1); /* ขยายขนาดปุ่มขึ้นนิดหน่อย 10% */
+        }
+
+        /* ================= MAIN CONTENT & CONTACT CARD ================= */
+        .main-content {
+            width: 100%;
+            display: flex;
+            justify-content: center; /* จัดการ์ดให้อยู่กึ่งกลางหน้าจอ */
+            padding: 0 20px; /* เว้นระยะขอบซ้ายขวา ไม่ให้ติดจอเกินไป */
+            flex-grow: 1;
+        }
+
+        /* กล่องการ์ดสีขาวที่เก็บฟอร์มติดต่อ */
+        .card {
+            background: #FFFFFF;
+            border-radius: 35px; /* มุมโค้งมนมากๆ สไตล์โมเดิร์น */
+            padding: 40px;
+            width: 100%;
+            max-width: 600px; /* ไม่ให้กว้างเกิน 600px บนจอใหญ่ */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            animation: slideUp 0.5s ease-out; /* เรียกใช้แอนิเมชันตอนโหลดหน้า */
+        }
+
+        /* แอนิเมชันให้การ์ดเลื่อนขึ้นมาเบาๆ ตอนเปิดหน้า */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ส่วนหัวของการ์ด (ไอคอน + ชื่อ) */
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px; /* เว้นระยะห่างจากฟอร์มด้านล่าง */
+        }
+
+        /* วงกลมรองรับไอคอนด้านบนฟอร์ม */
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: #F0F4F8; /* สีฟ้าอ่อนๆ */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px; /* จัดให้อยู่กึ่งกลาง */
+            color: #1a2b4c;
+            font-size: 24px;
+        }
+
+        .card-title {
+            font-size: 24px;
+            color: #1a2b4c;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: #5c6c7a;
+        }
+
+        /* ================= FORM STYLES (สไตล์ของฟอร์มกรอกข้อมูล) ================= */
+        .form-group {
+            margin-bottom: 20px; /* ระยะห่างระหว่างช่องกรอกข้อมูลแต่ละช่อง */
+        }
+
+        /* จัดช่องกรอกข้อมูลให้อยู่บรรทัดเดียวกัน (เช่น เบอร์โทร กับ LINE ID) */
+        .form-row {
+            display: flex;
+            gap: 15px; /* ระยะห่างระหว่างสองช่อง */
+        }
+
+        /* ป้ายกำกับช่องกรอกข้อมูล (Label) */
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a2b4c;
+            margin-bottom: 8px; /* ห่างจากช่อง input นิดนึง */
+        }
+
+        /* กล่องกรอกข้อความทั่วไป และ กล่องข้อความยาว (textarea) */
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #eee; /* ขอบบางๆ สีเทาอ่อน */
+            border-radius: 12px;
+            background: #f9f9f9; /* สีพื้นหลังกล่องหม่นๆ นิดนึง */
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        /* เอฟเฟกต์ตอนคลิกเพื่อพิมพ์ในช่องกรอก (Focus) */
+        input:focus, textarea:focus {
+            outline: none; /* เอาเส้นขอบ focus แบบ Default ออก */
+            border-color: #1a2b4c; /* เปลี่ยนสีกรอบเป็นสีกรมท่าตอนพิมพ์ */
+            background: #fff; /* เปลี่ยนพื้นหลังเป็นสีขาวล้วน */
+        }
+
+        /* กล่องพิมพ์ข้อความ (Textarea) ให้ความสูงเยอะกว่ากล่องทั่วไป */
+        textarea {
+            height: 100px;
+            resize: none; /* ห้ามผู้ใช้ลากมุมเพื่อย่อขยายขนาดกล่องเอง */
+        }
+
+        /* สไตล์ปุ่มกด "ส่งข้อความ" */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #1a2b4c;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; /* เว้นระยะห่างระหว่างตัวหนังสือและไอคอนในปุ่ม */
+        }
+
+        /* เอฟเฟกต์ตอนเอาเมาส์ชี้ปุ่ม "ส่งข้อความ" */
+        .submit-btn:hover {
+            background: #2a4170; /* สีสว่างขึ้นนิดนึง */
+            transform: translateY(-2px); /* ทำให้ปุ่มลอยขึ้นเบาๆ */
+            box-shadow: 0 5px 15px rgba(26,43,76,0.2); /* เพิ่มเงาให้ดูมีมิติ */
+        }
+
+        /* ================= QUICK CONTACT INFO (ข้อมูลติดต่อด้านล่างฟอร์ม) ================= */
+        /* แบ่งข้อมูลออกเป็น 3 คอลัมน์ด้วย CSS Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 คอลัมน์ ขนาดเท่ากัน (1fr = 1 fraction) */
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #eee; /* เส้นคั่นบางๆ ด้านบน */
+            text-align: center;
+        }
+
+        /* ข้อมูลแต่ละคอลัมน์ */
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* ไอคอน FontAwesome ในคอลัมน์ข้อมูลติดต่อ */
+        .info-item i {
+            font-size: 20px;
+            color: #a7b4c6; /* สีเทาอมฟ้าอ่อนๆ */
+            margin-bottom: 8px;
+        }
+
+        /* ตัวหนังสือบรรทัดแรก (หัวข้อ: โทรศัพท์, สถานที่, เวลา) */
+        .info-item p:first-of-type {
+            font-size: 12px;
+            color: #a7b4c6;
+            margin-bottom: 3px;
+        }
+
+        /* ตัวหนังสือบรรทัดที่สอง (ข้อมูลหลัก: เบอร์, ที่อยู่) */
+        .info-item p:last-child {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a2b4c;
+        }
+
+        /* ================= RESPONSIVE (ปรับแต่งการแสดงผลบนหน้าจอมือถือ) ================= */
+        /* เมื่อหน้าจอแคบกว่า 600px (มือถือทั่วไป) */
+        @media (max-width: 600px) {
+            .header { padding: 15px 5%; }
+            .page-title { display: none; } /* ซ่อนป้ายชื่อหน้าในมือถือ เพื่อประหยัดพื้นที่บน Header */
+            .form-row { flex-direction: column; gap: 0; } /* เปลี่ยนช่องกรอกเบอร์และ LINE ให้เรียงลงมาแทนซ้ายขวา */
+            .info-grid { grid-template-columns: 1fr; gap: 20px; } /* เปลี่ยนข้อมูล 3 คอลัมน์ ให้เรียงลงมาคอลัมน์เดียว */
+            .card { padding: 30px 20px; } /* ลดขนาด padding ของการ์ดลง */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="page1.html" class="brand">
+            <img src="ภาพ/ฟัน.jpg" alt="Logo">
+            <h1>ADEELA Oral<br>Care</h1>
+        </a>
+        
+        <div class="right-header">
+            <div class="page-title">ติดต่อสอบถาม</div>
+            
+            <a href="page1.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="card">
+            
+            <div class="card-header">
+                <div class="icon-circle">
+                    <i class="fa-regular fa-envelope"></i>
+                </div>
+                <h2 class="card-title">ส่งข้อความถึงเรา</h2>
+                <p class="card-subtitle">เราจะรีบตอบกลับข้อความของคุณโดยเร็วที่สุด</p>
+            </div>
+
+            <form id="contactForm">
+                
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล</label>
+                    <input type="text" id="contactName" placeholder="ระบุชื่อของคุณ" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>เบอร์โทรศัพท์</label>
+                        <input type="tel" id="contactPhone" placeholder="08X-XXX-XXXX" required>
+                    </div>
+                    
+                    <div class="form-group" style="flex: 1;">
+                        <label>LINE ID</label>
+                        <input type="text" id="contactLine" placeholder="ระบุไอดีไลน์ (ถ้ามี)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>เรื่องที่ต้องการปรึกษา</label>
+                    <textarea id="contactMessage" placeholder="ระบุรายละเอียด..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    ส่งข้อความ <i class="fa-regular fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p>โทรศัพท์</p>
+                    <p>02-123-4567</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>สถานที่</p>
+                    <p>จ.ยะลา</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <p>เวลาทำการ</p>
+                    <p>09:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ดักจับการกระทำเมื่อผู้ใช้กดปุ่ม (submit) ในฟอร์มที่มี id='contactForm'
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            
+            // e.preventDefault() ป้องกันไม่ให้เบราว์เซอร์รีเฟรชหน้าเว็บทันทีเมื่อกดปุ่ม (เป็นพฤติกรรมปกติของฟอร์ม)
+            e.preventDefault(); 
+
+            // -- ส่วนที่ 1: เปลี่ยนแปลงหน้าตาปุ่มเป็นสถานะกำลังโหลด --
+            const submitBtn = document.getElementById('submitBtn');
+            // เปลี่ยนข้อความและไอคอนบนปุ่มเป็น "กำลังส่ง..." พร้อมไอคอนหมุนๆ (fa-spin)
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่ง...';
+            // เปลี่ยนสีปุ่มให้เทาๆ และห้ามกดซ้ำ (disabled = true)
+            submitBtn.style.background = "#5c6c7a";
+            submitBtn.disabled = true;
+
+            // -- ส่วนที่ 2: ดึงข้อมูลที่ผู้ใช้พิมพ์ไว้ในช่องต่างๆ มาเก็บในตัวแปร --
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const line = document.getElementById('contactLine').value;
+            const message = document.getElementById('contactMessage').value;
+
+            // -- ส่วนที่ 3: บันทึกข้อมูลลง Local Storage (จำลองการส่งเข้าเซิร์ฟเวอร์หลังบ้าน) --
+            // ดึงข้อมูลเก่าออกมาจากคลัง 'adeela_messages' ถ้าไม่มีให้เป็นอาร์เรย์ว่าง []
+            let messagesList = JSON.parse(localStorage.getItem('adeela_messages')) || [];
+            
+            // เพิ่มข้อมูลใหม่เข้าไปด้านบนสุดของรายการ (unshift)
+            messagesList.unshift({
+                date: new Date().toLocaleString('th-TH'), // เวลาที่ส่ง
+                name: name,
+                phone: phone,
+                line: line || '-', // ถ้าไม่ใส่ LINE ให้โชว์เครื่องหมายขีด -
+                message: message
+            });
+            
+            // บันทึกกลับลงไปในคลัง
+            localStorage.setItem('adeela_messages', JSON.stringify(messagesList));
+
+            // -- ส่วนที่ 4: หน่วงเวลา 1.5 วินาที จำลองว่ากำลังส่งเน็ต แล้วค่อยแจ้งเตือน --
+            setTimeout(() => {
+                // แจ้งเตือนผู้ใช้ด้วยกล่อง alert พื้นฐาน
+                alert("ส่งข้อความสำเร็จ!\nขอบคุณที่ติดต่อ ADEELA Oral Care เราจะรีบติดต่อกลับโดยเร็วที่สุดครับ");
+                // พอผู้ใช้กด OK ใน alert ก็ให้เด้งกลับไปหน้าแรก (page1.html)
+                window.location.href = 'page1.html';
+            }, 1500); // 1500 มิลลิวินาที = 1.5 วินาที
+        });
+    </script>
+
+</body>
+</html>

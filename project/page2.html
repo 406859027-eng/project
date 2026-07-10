@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บริการของคลินิก - ADEELA Oral Care</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== ตั้งค่าพื้นฐาน ===== */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Prompt', sans-serif; 
+        }
+
+        body { 
+            background: #EAECEF; /* สีพื้นหลังโทนสว่างดูสะอาดตาแบบคลินิก */
+            min-height: 100vh; 
+            overflow-y: scroll; /* ให้สามารถเลื่อนหน้าจอลงได้ */
+            padding-top: 140px; /* ดันเนื้อหาลงมาไม่ให้โดน Header ที่ fixed ไว้บัง */
+            padding-bottom: 50px; 
+        }
+
+        /* ===== แถบด้านบน (Header) ===== */
+        .header { 
+            position: fixed; /* ล็อกติดขอบจอบน */
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            background: rgba(234, 236, 239, 0.95); /* สีพื้นหลังกึ่งโปร่งใส */
+            backdrop-filter: blur(10px); /* เอฟเฟกต์เบลอพื้นหลัง */
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; /* แยกโลโก้กับปุ่มย้อนกลับไปคนละฝั่ง */
+            padding: 20px 7%; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        .brand { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            text-decoration: none;
+        }
+
+        .brand img { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 2px solid white; 
+            background: white;
+        }
+
+        .brand h1 { 
+            font-size: 20px; 
+            font-weight: 700; 
+            line-height: 1.2; 
+            color: #1a2b4c; 
+        }
+
+        .right-header { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+
+        /* ป้ายแสดงสถานะว่ากำลังอยู่หน้าไหน */
+        .service-title { 
+            background: #FFFFFF; 
+            padding: 10px 25px; 
+            border-radius: 30px; 
+            font-size: 16px; 
+            font-weight: 600; 
+            color: #1a2b4c;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #ddd;
+        }
+
+        /* ปุ่มย้อนกลับ */
+        .back-btn { 
+            width: 45px; 
+            height: 45px; 
+            background: #FFFFFF; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            text-decoration: none; 
+            transition: 0.3s; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            color: #333;
+        }
+
+        .back-btn:hover { 
+            background: #1a2b4c; 
+            color: white;
+            transform: scale(1.1); /* ขยายใหญ่ขึ้นเล็กน้อยเมื่อชี้เมาส์ */
+        }
+
+        /* ===== ส่วนการ์ดแสดงบริการ (Services Cards) ===== */
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto; /* จัดให้อยู่กึ่งกลางหน้าจอ */
+            padding: 20px;
+        }
+
+        /* ใช้ CSS Grid เพื่อจัดเรียงการ์ดให้แสดงผลหลายคอลัมน์และยืดหยุ่นตามขนาดจอ */
+        .services-grid { 
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* ปรับคอลัมน์อัตโนมัติ ขนาดขั้นต่ำ 260px */
+            gap: 30px; /* ระยะห่างระหว่างการ์ด */
+            justify-items: center;
+        }
+
+        .card { 
+            width: 100%;
+            max-width: 300px;
+            background: #FFFFFF; 
+            border-radius: 30px; 
+            padding: 30px 20px; 
+            text-align: center; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* อนิเมชันเด้งนิดๆ ตอน hover */
+            cursor: pointer; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .card:hover { 
+            transform: translateY(-10px); /* การ์ดลอยขึ้น */
+            box-shadow: 0 15px 35px rgba(26, 43, 76, 0.15); 
+        }
+
+        .card img { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            margin-bottom: 20px; 
+            border: 5px solid #f8f9fa;
+            transition: 0.3s;
+        }
+
+        .card:hover img {
+            border-color: #A7B4C6; /* เปลี่ยนสีกรอบรูปตอนเอาเมาส์ชี้การ์ด */
+        }
+
+        .card h3 { 
+            font-size: 22px; 
+            font-weight: 700; 
+            color: #1a2b4c;
+            margin-bottom: 15px; 
+        }
+
+        /* กล่องย่อยแสดงรายละเอียด (เวลาและราคา) */
+        .info-box {
+            width: 100%;
+            background: #F8F9FA; 
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between; /* ดันข้อความไปซ้าย-ขวาสุด */
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .info-row.price {
+            margin-bottom: 0;
+            padding-top: 10px;
+            border-top: 1px dashed #DDD; /* เส้นประคั่นราคา */
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a2b4c;
+        }
+
+        /* ปุ่มเลือกบริการภายในหน้าการ์ด */
+        .choose { 
+            width: 100%; 
+            font-size: 17px; 
+            font-weight: 700; 
+            color: #1a2b4c; 
+            background: #A7B4C6; 
+            padding: 12px 0; 
+            border-radius: 15px; 
+            transition: 0.3s; 
+            border: none; 
+            cursor: pointer; 
+            margin-top: auto; /* ดันปุ่มไปอยู่ล่างสุดของการ์ดเสมอ */
+        }
+
+        .choose:hover { 
+            background: #1a2b4c; 
+            color: white;
+            box-shadow: 0 5px 15px rgba(26, 43, 76, 0.3);
+        }
+
+        /* ===== รองรับหน้าจอมือถือ ===== */
+        @media (max-width: 768px) {
+            .header { padding: 15px 5%; }
+            .brand h1 { font-size: 16px; }
+            .service-title { display: none; } /* ซ่อนข้อความ "เลือกบริการที่ต้องการ" เพื่อประหยัดพื้นที่บนมือถือ */
+            body { padding-top: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="page1.html" class="brand">
+        <img src="ภาพ/ฟัน.jpg" alt="ADEELA Logo">
+        <h1>ADEELA Oral<br>Care</h1>
+    </a>
+    <div class="right-header">
+        <div class="service-title">เลือกบริการที่ต้องการ</div>
+        <a href="page1.html" class="back-btn" title="ย้อนกลับ">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+    </div>
+</header>
+
+<div class="services-container">
+    <div class="services-grid">
+        <div class="card" onclick="saveService('ขูดหินปูน', '800 บาท')">
+            <img src="ภาพ/ขูดหินปูน.jpg" alt="ขูดหินปูน">
+            <h3>ขูดหินปูน</h3>
+            <div class="info-box">
+                <div class="info-row"><span>ระยะเวลา</span> <span>~ 30 นาที</span></div>
+                <div class="info-row price"><span>ราคา</span> <span>800 บาท</span></div>
+            </div>
+            <button class="choose">เลือกบริการ</button>
+        </div>
+
+        <div class="card" onclick="saveService('ฟอกสีฟัน', '1,500 บาท')">
+            <img src="ภาพ/ฟอกสีฟัน.jpg" alt="ฟอกสีฟัน">
+            <h3>ฟอกสีฟัน</h3>
+            <div class="info-box">
+                <div class="info-row"><span>ระยะเวลา</span> <span>~ 45 นาที</span></div>
+                <div class="info-row price"><span>ราคา</span> <span>1,500 บาท</span></div>
+            </div>
+            <button class="choose">เลือกบริการ</button>
+        </div>
+
+        <div class="card" onclick="saveService('ถอนฟัน', '1,000 บาท')">
+            <img src="ภาพ/ถอนฟันคุด.png" alt="ถอนฟัน">
+            <h3>ถอนฟัน</h3>
+            <div class="info-box">
+                <div class="info-row"><span>ระยะเวลา</span> <span>~ 30 นาที</span></div>
+                <div class="info-row price"><span>ราคา</span> <span>1,000 บาท</span></div>
+            </div>
+            <button class="choose">เลือกบริการ</button>
+        </div>
+
+        <div class="card" onclick="saveService('อุดฟัน', '1,200 บาท')">
+            <img src="ภาพ/อุดฟัน.jpg" alt="อุดฟัน">
+            <h3>อุดฟัน</h3>
+            <div class="info-box">
+                <div class="info-row"><span>ระยะเวลา</span> <span>~ 45 นาที</span></div>
+                <div class="info-row price"><span>ราคา</span> <span>1,200 บาท</span></div>
+            </div>
+            <button class="choose">เลือกบริการ</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ฟังก์ชันนี้จะถูกเรียกเมื่อผู้ใช้คลิกที่การ์ดบริการ
+    function saveService(name, price) {
+        // 1. บันทึกข้อมูลลง LocalStorage (ความจำของเบราว์เซอร์) 
+        // เพื่อให้หน้า page3.html ดึงข้อมูลนี้ไปแสดงผลได้
+        localStorage.setItem('booking_service', name);
+        localStorage.setItem('booking_price', price);
+        
+        // 2. สร้าง UX/UI ที่ดี (ลูกเล่น) ให้ผู้ใช้รู้ว่าระบบกำลังทำงาน
+        // event.currentTarget หมายถึงตัวการ์ดที่ถูกคลิก และ .querySelector หาปุ่มที่อยู่ในการ์ดนั้น
+        const btn = event.currentTarget.querySelector('.choose');
+        
+        // เปลี่ยนข้อความในปุ่มเป็นไอคอนโหลดกำลังหมุน และเปลี่ยนสีปุ่ม
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> กำลังเลือก...';
+        btn.style.background = '#1a2b4c';
+        btn.style.color = '#fff';
+
+        // 3. หน่วงเวลา 400 มิลลิวินาที (0.4 วินาที) ให้พอเห็นอนิเมชันโหลด แล้วค่อยกระโดดไปหน้า page3.html
+        setTimeout(() => {
+            window.location.href = "page3.html"; 
+        }, 400);
+    }
+</script>
+
+</body>
+</html>

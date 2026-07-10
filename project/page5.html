@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืนยันการนัดหมาย - ADEELA Oral Care</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== ตั้งค่าเริ่มต้น ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background: #EAECEF;
+            min-height: 100vh;
+            padding-top: 130px;
+            padding-bottom: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ================= แถบนำทางด้านบน (HEADER) ================= */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(234, 236, 239, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .brand { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .brand img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid white; background: white; }
+        .brand h1 { font-size: 20px; font-weight: 700; color: #1a2b4c; line-height: 1.2; }
+
+        .right-header { display: flex; align-items: center; gap: 15px; }
+        .page-title { background: #FFFFFF; padding: 10px 25px; border-radius: 30px; font-size: 16px; font-weight: 600; color: #1a2b4c; border: 1px solid #ddd; }
+
+        .back-btn {
+            width: 45px; height: 45px; background: #FFFFFF; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            text-decoration: none; transition: 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            color: #333;
+        }
+        .back-btn:hover { background: #1a2b4c; color: white; transform: scale(1.1); }
+
+        /* ================= กล่องเนื้อหาหลัก (MAIN CARD) ================= */
+        .container {
+            width: 100%;
+            max-width: 600px; /* ขยายความกว้างนิดหน่อยเพื่อให้ใส่ข้อมูลได้พอดี */
+            padding: 20px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 35px;
+            padding: 45px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); } /* เริ่มต้นให้กล่องเล็กนิดนึง */
+            to { opacity: 1; transform: scale(1); } /* ขยายเป็นขนาดปกติ */
+        }
+
+        /* ส่วนหัวของการ์ดสรุป */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F8F9FA;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a2b4c;
+        }
+
+        /* ป้ายสถานะ รอการยืนยัน */
+        .status span {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ================= กล่องแสดงรายละเอียดข้อมูล (DETAILS) ================= */
+        .details-box {
+            background: #F8F9FA; /* สีพื้นหลังกล่องข้อมูลอ่อนๆ ให้แยกจากพื้นหลังหลัก */
+            border-radius: 25px;
+            padding: 10px 25px;
+        }
+
+        /* แต่ละแถวของข้อมูล */
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1.5px dashed #EAECEF; /* เส้นประคั่นแต่ละแถว */
+        }
+
+        .row:last-child { border-bottom: none; } /* แถวสุดท้ายไม่ต้องมีเส้นคั่น */
+
+        .row-left { display: flex; align-items: center; gap: 12px; }
+
+        /* ไอคอนหน้าหัวข้อ */
+        .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            color: #A7B4C6;
+        }
+
+        .label { font-size: 15px; color: #6c7a89; font-weight: 400; }
+
+        /* ข้อมูลที่ดึงมาแสดง (ฝั่งขวา) */
+        .value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a2b4c;
+            text-align: right; /* จัดชิดขวาเสมอ */
+        }
+
+        /* เน้นส่วนของราคาให้ตัวใหญ่และเป็นสีฟ้า */
+        .price-row .value {
+            color: #1E88E5;
+            font-size: 20px;
+        }
+
+        /* ================= ปุ่มกดด้านล่าง (BUTTONS) ================= */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 16px;
+            border-radius: 18px;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ปุ่มแก้ไข (กลับไปหน้า 4) */
+        .edit-btn {
+            flex: 1; /* กินพื้นที่ 1 ส่วน */
+            background: #F1F3F5;
+            color: #495057;
+        }
+
+        .edit-btn:hover { background: #E9ECEF; transform: translateY(-2px); }
+
+        /* ปุ่มยืนยัน (ใหญ่และเด่นกว่า) */
+        .confirm-btn {
+            flex: 2; /* กินพื้นที่ 2 ส่วน (ใหญ่กว่าปุ่มแก้ไข) */
+            background: #A7B4C6;
+            color: #1a2b4c;
+            box-shadow: 0 8px 15px rgba(167, 180, 198, 0.2);
+        }
+
+        .confirm-btn:hover {
+            background: #1a2b4c;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 43, 76, 0.3);
+        }
+
+        /* รองรับมือถือ */
+        @media (max-width: 480px) {
+            .header { padding: 15px 5%; }
+            .page-title { display: none; }
+            .card { padding: 30px 20px; }
+            /* ในมือถือเรียงปุ่มเป็นแนวตั้ง โดยเอาปุ่มยืนยันไว้บนสุด และปุ่มแก้ไขอยู่ล่าง */
+            .buttons { flex-direction: column-reverse; } 
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="page1.html" class="brand">
+        <img src="ภาพ/ฟัน.jpg" alt="Logo">
+        <h1>ADEELA Oral<br>Care</h1>
+    </a>
+
+    <div class="right-header">
+        <div class="page-title">ขั้นตอนสุดท้าย</div>
+        <a href="page4.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">ข้อมูลการนัดหมาย</div>
+            <div class="status">
+                <span><i class="fa-solid fa-clock-rotate-left"></i> รอการยืนยัน</span>
+            </div>
+        </div>
+
+        <div class="details-box">
+            <div class="row">
+                <div class="row-left">
+                    <div class="icon"><i class="fa-solid fa-user"></i></div>
+                    <div class="label">ชื่อ-นามสกุล</div>
+                </div>
+                <div class="value" id="show_name">กำลังโหลด...</div>
+            </div>
+
+            <div class="row">
+                <div class="row-left">
+                    <div class="icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="label">เบอร์โทรศัพท์</div>
+                </div>
+                <div class="value" id="show_phone">กำลังโหลด...</div>
+            </div>
+
+            <div class="row">
+                <div class="row-left">
+                    <div class="icon"><i class="fa-solid fa-tooth"></i></div>
+                    <div class="label">บริการ</div>
+                </div>
+                <div class="value" id="show_service">กำลังโหลด...</div>
+            </div>
+
+            <div class="row">
+                <div class="row-left">
+                    <div class="icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="label">วันที่นัด</div>
+                </div>
+                <div class="value" id="show_date">กำลังโหลด...</div>
+            </div>
+
+            <div class="row">
+                <div class="row-left">
+                    <div class="icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="label">เวลา</div>
+                </div>
+                <div class="value" id="show_time">กำลังโหลด...</div>
+            </div>
+
+            <div class="row price-row">
+                <div class="row-left">
+                    <div class="icon"><i class="fa-solid fa-tag"></i></div>
+                    <div class="label">ค่าบริการ</div>
+                </div>
+                <div class="value" id="show_price">0 บาท</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="page4.html" class="btn edit-btn">
+                <i class="fa-solid fa-pen-to-square"></i> แก้ไข
+            </a>
+            <button onclick="checkQueueAndBook()" class="btn confirm-btn">
+                ยืนยันนัดหมาย <i class="fa-solid fa-circle-check"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. ดึงข้อมูลมาแสดงผลทันทีที่หน้าเว็บโหลดเสร็จสมบูรณ์
+    document.addEventListener("DOMContentLoaded", function() {
+        // ใช้ || "ค่าเริ่มต้น" เพื่อป้องกันในกรณีที่ยังไม่มีข้อมูลใน LocalStorage จะได้แสดงข้อความนี้แทน
+        document.getElementById('show_name').innerText = localStorage.getItem('userData_fullname') || "ไม่ระบุ";
+        document.getElementById('show_phone').innerText = localStorage.getItem('userData_phone') || "ไม่ระบุ";
+        document.getElementById('show_service').innerText = localStorage.getItem('booking_service') || "ไม่ได้เลือก";
+        document.getElementById('show_price').innerText = localStorage.getItem('booking_price') || "0 บาท";
+        document.getElementById('show_date').innerText = localStorage.getItem('booking_date') || "ไม่ระบุ";
+        document.getElementById('show_time').innerText = localStorage.getItem('booking_time') || "ไม่ระบุ";
+    });
+
+    // 2. ฟังก์ชันตรวจสอบคิวและยืนยันการจอง
+    function checkQueueAndBook() {
+        // เปลี่ยนหน้าตาปุ่มเป็นสถานะโหลดและปิดปุ่มไม่ให้กดซ้ำ
+        const confirmBtn = document.querySelector('.confirm-btn');
+        confirmBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> กำลังตรวจสอบคิว...';
+        confirmBtn.disabled = true;
+
+        // หน่วงเวลา 0.8 วินาทีให้ดูเหมือนกำลังเชื่อมต่อเซิร์ฟเวอร์
+        setTimeout(() => {
+            const maxQueue = 25; // กำหนดจำนวนคิวสูงสุดที่รับได้ต่อวัน (หรือรอบ)
+            // ดึงจำนวนคิวปัจจุบันจาก LocalStorage
+            let currentQueue = localStorage.getItem('adeelaBookingQueue');
+
+            // หากยังไม่เคยมีการจอง (ค่าเป็น null) ให้ตั้งค่าเริ่มต้นที่ 0 คิว
+            // ถ้ามีอยู่แล้วให้แปลงเป็นตัวเลข (parseInt)
+            currentQueue = currentQueue ? parseInt(currentQueue) : 0;
+
+            if (currentQueue >= maxQueue) {
+                // กรณี: คิวเต็ม (เกินหรือเท่ากับ 25)
+                // จะเด้งไปหน้า page7 (น่าจะเป็นหน้าแจ้งเตือนคิวเต็ม)
+                window.location.href = 'page7.html'; 
+            } else {
+                // กรณี: คิวว่าง
+                // บันทึกจำนวนคิวเพิ่มขึ้น 1
+                localStorage.setItem('adeelaBookingQueue', currentQueue + 1);
+                // ข้ามไปหน้า page6 (น่าจะเป็นหน้าจองสำเร็จ/ใบเสร็จ)
+                window.location.href = 'page6.html'; 
+            }
+        }, 800); 
+    }
+</script>
+
+</body>
+</html>

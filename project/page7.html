@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คิวเต็มแล้ว - ADEELA Oral Care</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background: #EAECEF; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 130px; /* ปรับให้เท่ากับหน้าอื่น */
+            padding-bottom: 50px;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(234, 236, 239, 0.95); /* ใช้พื้นหลังแบบโปร่งแสงเหมือนหน้า 5, 6 */
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 60px; /* ปรับขนาดให้เท่ากับหน้าอื่น */
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            background: white;
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a2b4c;
+            line-height: 1.2;
+        }
+
+        .right-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title {
+            background: #FFFFFF;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #E53935; /* สีแดงให้เข้ากับตีมแจ้งเตือน */
+            border: 1px solid #FFCDD2;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .back-btn {
+            width: 45px;
+            height: 45px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            color: #333;
+            font-size: 18px;
+        }
+
+        .back-btn:hover {
+            background: #1a2b4c;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* ================= ALERT CARD ================= */
+        .main-content {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 35px;
+            padding: 60px 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .warning-icon {
+            width: 90px;
+            height: 90px;
+            background: #FFEBEE;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 0 0 10px rgba(255, 235, 238, 0.5);
+            color: #E53935;
+            font-size: 40px;
+        }
+
+        .card-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a2b4c;
+            margin-bottom: 15px;
+        }
+
+        .card-details {
+            margin-bottom: 35px;
+            background: #F8F9FA;
+            padding: 20px;
+            border-radius: 20px;
+            width: 100%;
+        }
+
+        .card-details p {
+            font-size: 16px;
+            color: #5c6c7a;
+            font-weight: 400;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .highlight-text {
+            color: #E53935;
+            font-weight: 600;
+        }
+
+        /* ================= BUTTON ================= */
+        .home-btn {
+            background: #A7B4C6;
+            color: #1a2b4c;
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 20px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-btn:hover {
+            background: #1a2b4c;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(26, 43, 76, 0.2);
+        }
+
+        /* รองรับมือถือ */
+        @media (max-width: 480px) {
+            .header { padding: 15px 5%; }
+            .page-title { display: none; }
+            .card { padding: 40px 20px; }
+            .card-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="page1.html" class="brand">
+            <img src="ภาพ/ฟัน.jpg" alt="โลโก้คลินิก">
+            <h1>ADEELA Oral<br>Care</h1>
+        </a>
+        
+        <div class="right-header">
+             <div class="page-title">แจ้งเตือน</div>
+             <a href="page5.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+             </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="card">
+            
+            <div class="warning-icon">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+
+            <h2 class="card-title">ขออภัย คิวเต็มแล้ว</h2>
+            
+            <div class="card-details">
+                <p>จำนวนคิวการจองในระบบสำหรับรอบนี้<br><span class="highlight-text">ถึงขีดจำกัดแล้ว (25 คิว)</span></p>
+                <p style="margin-top: 10px;">กรุณาทำรายการใหม่อีกครั้งในวันถัดไป<br>หรือติดต่อสอบถามกับทางคลินิกโดยตรง</p>
+            </div>
+            
+            <button class="home-btn" onclick="clearSessionAndHome()">
+                กลับสู่หน้าหลัก <i class="fa-solid fa-house"></i>
+            </button>
+            
+        </div>
+    </main>
+
+    <script>
+        function clearSessionAndHome() {
+            // ล้างข้อมูลที่กรอกค้างไว้ เพื่อให้การจองครั้งต่อไปเริ่มต้นใหม่แบบสะอาดๆ
+            const sessionKeys = [
+                'userData_fullname', 'userData_phone', 'userData_idcard', 
+                'booking_service', 'booking_date', 'booking_time', 'booking_price'
+            ];
+            sessionKeys.forEach(key => localStorage.removeItem(key));
+            
+            // กลับไปหน้าแรก
+            window.location.href = 'page1.html';
+        }
+    </script>
+
+</body>
+</html>

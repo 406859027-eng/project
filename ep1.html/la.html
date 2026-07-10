@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="th">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #f1f1f1;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Style the topnav */
+ul.topnav {
+  display: flex;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #333333;
+}
+
+/* Style links in topnav */
+ul.topnav li a {
+  display: block;
+  color: #f1f1f1;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+/* Change color on hover */
+ul.topnav li a:hover {
+  background-color: #dddddd;
+  color: black;
+}
+
+div.flex-container {
+  display: flex;
+  flex-direction: row;
+}
+
+div.flex-container > div {
+  margin: 10px;
+}
+
+/* Style the footer */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #f1f1f1;
+  padding: 8px;
+  text-align: center;
+  z-index: 1000;
+}
+
+/* Use media query and show the flex items vertically if screen width is less than 600px */
+@media screen and (max-width:600px) {
+  div.flex-container {
+    flex-direction: column;
+  }
+</style>
+</head>
+<body>
+ 
+<ul class="topnav">
+    <li>
+    <a href="#">
+      <img src="Starbucks.jpg" width="60" height="60">
+    </a>
+  <li><a href="#">เมล็ดกาแฟและชาสุดพิเศษ</a></li>
+  <li><a href="#">เมนู</a></li>
+  <li><a href="#">แก้วและทัมเบลอร์</a></li>
+  <li><a href="#">สตาร์บัคส์ รีวอร์ด</a></li>
+  
+  <div class="nav">
+    <button class="btn-login">เข้าสู่ระบบ</button>
+    <button class="btn-register">ลงทะเบียน</button>
+</div>
+
+</ul>
+
+<style>
+    mySlides {display:none;}
+</style>
+
+<div class="w3-content w3-display-container">
+  <img class="mySlides" src="o" style="width:100%">
+  <img class="mySlides" src="2.jpg" style="width:100%">
+  <img class="mySlides" src="3.jpg" style="width:100%">
+  <img class="mySlides" src="4.jpg" style="width:100%">
+
+  <button class="w3-button w3-black w3-display-left" onclick="plusDivs(-1)">&#10094;</button>
+  <button class="w3-button w3-black w3-display-right" onclick="plusDivs(1)">&#10095;</button>
+</div>
+
+<script>
+var slideIndex = 1;
+showDivs(slideIndex);
+
+function plusDivs(n) {
+  showDivs(slideIndex += n);
+}
+
+function showDivs(n) {
+  var i;
+  var x = document.getElementsByClassName("mySlides");
+  if (n > x.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = x.length}
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";  
+  }
+  x[slideIndex-1].style.display = "block";  
+}
+</script>
+
+
+<!--satar container-1-->
+<div class="flex-container">
+<div>
+    <h2>PASS ON GOOD VIBES</h2>
+  </div>
+</div>
+<!--final container-1-->
+
+
+<div class="flex-container">
+  
+  <div style="flex: 1; display: flex; flex-direction: column;">
+    <img src="l.jpg" style="width:100%; height:auto; border-radius: 8px;">
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+    <img src="g.jpg" style="width:70%; height:auto; border-radius: 8px;">
+    <img src="f.jpg" style="width:70%; height:auto; border-radius: 8px;">
+  </div>  
+  
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+    <img src="k.jpg" style="width:70%; height:auto; border-radius: 8px;">
+    <img src="j.jpg" style="width:70%; height:auto; border-radius: 8px;">
+  </div>  
+
+</div>
+
+    <div style="text-align: center;">
+        <img src="sra1.jpg" width="1000" height="400">
+    </div>
+
+<div class="flex-container">
+<div>
+    <h3>เกี่ยวกับเรา</h3>
+    <p>ความเป็นมาของเรา<br>
+       บริษัทของเรา<br>
+       ความรับผิดชอบต่อสังคม<br>
+       ร่วมงานกับสตาร์บัคส์ </p>
+  </div>
+
+  <div>
+    <h3>เมล็ดกาแฟและชาสุดพิเศษ</h3>
+    <p>เรื่องราวกาแฟคุณภาพเยี่ยม<br>
+       เมล็ดกาแฟและชาของเรา<br>
+       วิธีชงกาแฟ <br>
+       คอฟฟี่ เวิร์คช็อป</p>
+  </div>  
+  
+  <div>
+    <p>สตาร์บัคส์ รีวอร์ด
+       โปรโมชั่น<br>
+       ลูกค้าองค์กร<br>
+       ข้อมูลเพิ่มเติม<br>
+       ใบกำกับภาษีอิเล็กทรอนิกส์<br>
+       ติดต่อเรา </p>
+  </div>  
+
+  <footer>
+  <p>Fixed Footerฟห</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การจองสำเร็จ - ADEELA Oral Care</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== ตั้งค่าเริ่มต้น ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background: #EAECEF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 130px;
+            padding-bottom: 50px;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(234, 236, 239, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .brand { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .brand img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid white; background: white; }
+        .brand h1 { font-size: 20px; font-weight: 700; color: #1a2b4c; line-height: 1.2; }
+
+        .page-title { background: #FFFFFF; padding: 10px 25px; border-radius: 30px; font-size: 16px; font-weight: 600; color: #2E7D32; border: 1px solid #C8E6C9; }
+
+        /* ================= SUCCESS CARD ================= */
+        .main-content {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 40px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            /* แอนิเมชันเด้งตอนโหลดหน้า */
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* กล่องไอคอนเครื่องหมายถูก */
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: #E8F5E9;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #2E7D32;
+            font-size: 45px;
+            position: relative;
+        }
+
+        /* เอฟเฟกต์วงแหวนกระจายรอบไอคอน */
+        .success-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 2px solid #2E7D32;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .card-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a2b4c;
+            margin-bottom: 10px;
+        }
+
+        .card-subtitle {
+            font-size: 15px;
+            color: #6c7a89;
+            margin-bottom: 30px;
+        }
+
+        /* กล่องแสดงหมายเลขคิว */
+        .queue-box {
+            background: #f0f4f8;
+            border: 2px dashed #1E88E5;
+            border-radius: 25px;
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .queue-label { font-size: 14px; color: #5c6c7a; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .queue-number { font-size: 60px; font-weight: 800; color: #1a2b4c; line-height: 1; }
+
+        .instruction {
+            font-size: 15px;
+            color: #1a2b4c;
+            padding: 12px 25px;
+            border-radius: 15px;
+            background: #FFF9C4;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .home-btn {
+            background: #A7B4C6;
+            color: #1a2b4c;
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 20px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-btn:hover {
+            background: #1a2b4c;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(26, 43, 76, 0.2);
+        }
+
+        .warning-text {
+            margin-top: 20px;
+            color: #e57373;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ปุ่มลับสำหรับผู้พัฒนา (ซ่อนไว้มุมขวาล่าง) */
+        .dev-reset-btn {
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; /* ย้ายมาขวาล่างจะได้ไม่บังเนื้อหาตรงกลาง */
+            opacity: 0.3; 
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .dev-reset-btn:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <img src="ภาพ/ฟัน.jpg" alt="Logo">
+            <h1>ADEELA Oral<br>Care</h1>
+        </div>
+        <div class="page-title">สำเร็จ</div>
+    </header>
+
+    <main class="main-content">
+        <div class="card">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 class="card-title">ยืนยันการนัดหมาย</h2>
+            <p class="card-subtitle">เราได้รับข้อมูลการจองของคุณเรียบร้อยแล้ว</p>
+            
+            <div class="queue-box">
+                <span class="queue-label">ลำดับคิวของคุณ</span>
+                <strong class="queue-number" id="queue-display">A--</strong>
+            </div>
+
+            <div class="instruction">
+                <i class="fa-solid fa-circle-info"></i> กรุณามาถึงก่อนเวลานัด 15 นาที
+            </div>
+            
+            <button class="home-btn" onclick="clearSessionAndHome()">
+                กลับสู่หน้าหลัก <i class="fa-solid fa-house"></i>
+            </button>
+            
+            <p class="warning-text">
+                <i class="fa-solid fa-camera"></i> กรุณาแคปหน้าจอไว้เป็นหลักฐาน
+            </p>
+        </div>
+    </main>
+
+    <button class="dev-reset-btn" onclick="resetQueue()">🛠 รีเซ็ตระบบ</button>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // 1. ดึงข้อมูลการจองที่ผู้ใช้กรอกไว้
+        const fullName = localStorage.getItem('userData_fullname') || 'ลูกค้าทั่วไป';
+        const phone = localStorage.getItem('userData_phone') || '-';
+        const service = localStorage.getItem('booking_service') || 'ตรวจสุขภาพฟัน';
+        const date = localStorage.getItem('booking_date') || 'ไม่ระบุวันที่';
+        const time = localStorage.getItem('booking_time') || 'ไม่ระบุเวลา';
+
+        // 2. ระบบจัดการลำดับคิว (เพิ่มการดักจับค่า NaN)
+        let savedQueue = localStorage.getItem('adeelaBookingQueue');
+        let currentQueue = parseInt(savedQueue);
+        
+        // ถ้าไม่มีค่า, ค่าไม่ใช่ตัวเลข (NaN) หรือน้อยกว่า 1 ให้เริ่มที่ 1 ใหม่
+        if (isNaN(currentQueue) || currentQueue < 1) {
+            currentQueue = 1;
+            localStorage.setItem('adeelaBookingQueue', currentQueue);
+        }
+
+        // 3. บันทึกข้อมูลลงในรายการของ Admin (เพิ่ม Try-Catch ป้องกันระบบพัง)
+        let bookings = [];
+        try {
+            let parsedData = JSON.parse(localStorage.getItem('adeela_bookings'));
+            // เช็คว่าข้อมูลที่ดึงมาเป็น Array จริงๆ ค่อยนำมาใช้
+            if (Array.isArray(parsedData)) {
+                bookings = parsedData;
+            }
+        } catch (e) {
+            console.warn("ข้อมูล Bookings เดิมมีปัญหา ระบบทำการรีเซ็ตใหม่");
+            bookings = [];
+        }
+        
+        // เช็คก่อนว่ามีคิวนี้อยู่ในระบบ Admin หรือยัง
+        const isAlreadyBooked = bookings.some(b => b.id === 'BK-' + String(currentQueue).padStart(3, '0'));
+        
+        if (!isAlreadyBooked) {
+            const newBooking = {
+                id: 'BK-' + String(currentQueue).padStart(3, '0'),
+                name: fullName,
+                phone: phone, 
+                service: service,
+                datetime: date + ' - ' + time,
+                status: 'pending'
+            };
+
+            bookings.unshift(newBooking);
+            localStorage.setItem('adeela_bookings', JSON.stringify(bookings));
+        }
+
+        // 4. แสดงผลตัวเลขคิวบนหน้าจอ (แอนิเมชันรันตัวเลข)
+        const queueDisplay = document.getElementById('queue-display');
+        let formattedQueue = currentQueue < 10 ? '0' + currentQueue : currentQueue;
+        
+        let counter = 0;
+        let target = currentQueue;
+        let speed = target > 10 ? 20 : 50; 
+        
+        let interval = setInterval(() => {
+            counter++;
+            let displayVal = counter < 10 ? '0' + counter : counter;
+            queueDisplay.textContent = 'A' + displayVal;
+            
+            if(counter >= target) {
+                clearInterval(interval);
+                queueDisplay.textContent = 'A' + formattedQueue;
+            }
+        }, speed);
+    });
+
+    // 5. ล้างข้อมูลส่วนตัวชั่วคราวเมื่อกดกลับหน้าแรก
+    function clearSessionAndHome() {
+        const sessionKeys = [
+            'userData_fullname', 'userData_phone', 'userData_idcard', 
+            'booking_service', 'booking_date', 'booking_time', 'booking_price'
+        ];
+        sessionKeys.forEach(key => localStorage.removeItem(key));
+        
+        window.location.href = 'page1.html';
+    }
+
+    // 6. ปุ่มฉุกเฉินสำหรับคนทำเว็บ
+    function resetQueue() {
+        if(confirm('คำเตือน: นี่จะลบข้อมูลการจองทั้งหมดรวมถึงหน้า Admin ด้วย ยืนยันหรือไม่?')) {
+            localStorage.clear();
+            location.reload(); 
+        }
+    }
+    </script>
+</body>
+</html>

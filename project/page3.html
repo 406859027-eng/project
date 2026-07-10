@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เลือกวัน/เวลา - ADEELA Oral Care</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== ตั้งค่าพื้นฐาน (CSS Reset) ===== */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Prompt', sans-serif; 
+        }
+
+        body { 
+            background: #EAECEF; /* สีพื้นหลังโทนสว่าง */
+            min-height: 100vh; 
+            padding-top: 130px; /* เว้นที่ให้ Header ด้านบน */
+            padding-bottom: 50px;
+            display: flex;
+            justify-content: center; /* จัดเนื้อหาให้อยู่กึ่งกลางแนวนอน */
+            align-items: center; /* จัดเนื้อหาให้อยู่กึ่งกลางแนวตั้ง */
+        }
+
+        /* ===== แถบนำทางด้านบน (Header) ===== */
+        .header { 
+            position: fixed; /* ตรึงติดขอบจอบน */
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            background: rgba(234, 236, 239, 0.95); /* พื้นหลังโปร่งแสง */
+            backdrop-filter: blur(10px); /* เอฟเฟกต์เบลอ */
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 7%; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* โลโก้และชื่อคลินิก */
+        .brand { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .brand img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid white; background: white; }
+        .brand h1 { font-size: 20px; font-weight: 700; color: #1a2b4c; }
+
+        /* ส่วนขวาของ Header (ชื่อหน้าและปุ่มย้อนกลับ) */
+        .right-header { display: flex; align-items: center; gap: 15px; }
+        .page-title { background: #FFFFFF; padding: 10px 25px; border-radius: 30px; font-size: 16px; font-weight: 600; color: #1a2b4c; border: 1px solid #ddd; }
+
+        /* ปุ่มย้อนกลับ */
+        .back-btn { 
+            width: 45px; height: 45px; background: #FFFFFF; border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center; 
+            text-decoration: none; transition: 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            color: #333;
+        }
+        .back-btn:hover { background: #1a2b4c; color: white; transform: scale(1.1); }
+
+        /* ===== กล่องเนื้อหาหลัก (Main Card) ===== */
+        .main { width: 100%; max-width: 500px; padding: 20px; }
+
+        /* กล่องฟอร์ม */
+        .card { 
+            background: #FFFFFF; 
+            border-radius: 35px; 
+            padding: 40px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* ระยะห่างระหว่างช่องกรอกข้อมูล */
+            animation: slideUp 0.6s ease-out; /* เรียกใช้แอนิเมชันเลื่อนขึ้นตอนโหลดหน้า */
+        }
+
+        /* แอนิเมชันเลื่อนขึ้น */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* กลุ่มของหัวข้อและช่องกรอกข้อมูล */
+        .input-group { display: flex; flex-direction: column; gap: 12px; }
+        .input-group h2 { font-size: 18px; color: #1a2b4c; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .input-group h2 i { color: #A7B4C6; }
+
+        /* สไตล์ของช่องเลือกวันที่และเวลา */
+        .input-box, .select-box { 
+            width: 100%; 
+            height: 55px; 
+            background: #F8F9FA; 
+            border: 2px solid #F1F3F5; 
+            border-radius: 15px; 
+            padding: 0 20px; 
+            font-size: 16px; 
+            color: #333;
+            outline: none; 
+            transition: 0.3s; 
+        }
+
+        /* เอฟเฟกต์ตอนคลิกที่ช่องกรอกข้อมูล (Focus) */
+        .input-box:focus, .select-box:focus {
+            border-color: #1a2b4c; /* เปลี่ยนสีกรอบเป็นสีเข้ม */
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(26, 43, 76, 0.1); /* สร้างเงารอบๆ กรอบ */
+        }
+
+        /* ปุ่มยืนยัน */
+        .confirm-btn { 
+            width: 100%;
+            background: #A7B4C6; 
+            padding: 16px; 
+            border-radius: 18px; 
+            font-size: 18px; 
+            font-weight: 700; 
+            color: #1a2b4c; 
+            transition: 0.3s; 
+            border: none; 
+            cursor: pointer; 
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .confirm-btn:hover { 
+            background: #1a2b4c; 
+            color: white; 
+            box-shadow: 0 8px 20px rgba(26, 43, 76, 0.3);
+        }
+
+        /* ข้อความแจ้งเตือนสีแดง (ซ่อนไว้ก่อน จะแสดงเมื่อเลือกวันเสาร์-อาทิตย์) */
+        #date_error { color: #ff4757; font-size: 13px; display: none; margin-top: 5px; }
+
+        /* ===== รองรับหน้าจอมือถือ ===== */
+        @media (max-width: 480px) {
+            .header { padding: 15px 5%; }
+            .page-title { display: none; } /* ซ่อนชื่อหน้าเพื่อประหยัดพื้นที่ */
+            .card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="page1.html" class="brand">
+        <img src="ภาพ/ฟัน.jpg" alt="โลโก้">
+        <h1>ADEELA Oral<br>Care</h1>
+    </a>
+    <div class="right-header">
+        <div class="page-title">นัดหมายวันและเวลา</div>
+        <a href="page2.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+</header>
+
+<div class="main">
+    <form class="card" id="dateTimeForm">
+        
+        <div class="input-group">
+            <h2><i class="fa-solid fa-calendar-day"></i> วันที่ต้องการจอง</h2>
+            <input type="date" id="book_date" class="input-box" required>
+            <div id="date_error"><i class="fa-solid fa-circle-exclamation"></i> คลินิกปิดทำการวันเสาร์-อาทิตย์</div>
+        </div>
+
+        <div class="input-group">
+            <h2><i class="fa-solid fa-clock"></i> เลือกช่วงเวลา</h2>
+            <select id="book_time" class="select-box" required>
+                <option value="" disabled selected>กรุณาเลือกช่วงเวลาที่สะดวก</option>
+                <option value="ช่วงเช้า (09:00 - 11:00)">ช่วงเช้า (09:00 - 11:00)</option>
+                <option value="ช่วงบ่าย (13:00 - 18:00)" disabled>ช่วงบ่าย (13:00 - 18:00) - เต็มแล้ว</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="confirm-btn">
+            ดำเนินการต่อ <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </form>
+</div>
+
+<script>
+    const dateInput = document.getElementById("book_date");
+    const errorMsg = document.getElementById("date_error");
+    
+    // 1. ตั้งค่าขั้นต่ำให้เลือกได้ตั้งแต่วันพรุ่งนี้เป็นต้นไป (กันคนกดจองวันปัจจุบัน)
+    let tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1); // บวกเพิ่มไป 1 วัน
+    // แปลงวันที่เป็นรูปแบบ YYYY-MM-DD เพื่อไปเซ็ตค่า min ให้กับ input type="date"
+    dateInput.setAttribute('min', tomorrow.toISOString().split('T')[0]);
+
+    // 2. ฟังก์ชันตรวจสอบเมื่อมีการเปลี่ยนวันที่ (Event: 'change')
+    dateInput.addEventListener('change', function() {
+        // getUTCDay() จะคืนค่าเป็นตัวเลข 0 (อาทิตย์) ถึง 6 (เสาร์)
+        const day = new Date(this.value).getUTCDay();
+        
+        if([0, 6].includes(day)) { // ถ้าวันเป็น 0 หรือ 6 (ตรงกับเสาร์-อาทิตย์)
+            errorMsg.style.display = 'block'; // แสดงข้อความแจ้งเตือนสีแดง
+            this.value = ''; // ล้างค่าในช่องวันที่ ให้ผู้ใช้ต้องเลือกใหม่
+        } else {
+            errorMsg.style.display = 'none'; // ซ่อนข้อความแจ้งเตือนหากเลือกวันปกติ
+        }
+    });
+
+    // 3. จัดการเมื่อผู้ใช้กดปุ่ม "ดำเนินการต่อ" (Event: 'submit' ของฟอร์ม)
+    document.getElementById('dateTimeForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // หยุดไม่ให้หน้าเว็บรีเฟรชตัวเองตามปกติของ Form
+        
+        // ดึงค่าวันที่และเวลาที่ผู้ใช้เลือก
+        const dateVal = dateInput.value;
+        const timeVal = document.getElementById('book_time').value;
+
+        // 4. แปลงรูปแบบวันที่เป็นภาษาไทยให้อ่านง่าย (เช่น "12 ตุลาคม 2566")
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        const formattedDate = new Date(dateVal).toLocaleDateString('th-TH', options);
+
+        // 5. บันทึกข้อมูลลง LocalStorage เพื่อส่งต่อไปหน้าสรุปผล
+        localStorage.setItem('booking_date', formattedDate);
+        localStorage.setItem('booking_time', timeVal);
+
+        // 6. เปลี่ยนหน้าตาปุ่มเป็นลูกเล่น Loading ก่อนเปลี่ยนหน้า
+        const btn = e.target.querySelector('.confirm-btn');
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> กำลังบันทึก...';
+        
+        // หน่วงเวลาครึ่งวินาที (500ms) แล้วค่อยกระโดดไปหน้า page4.html
+        setTimeout(() => {
+            window.location.href = "page4.html"; 
+        }, 500);
+    });
+</script>
+
+</body>
+</html>
